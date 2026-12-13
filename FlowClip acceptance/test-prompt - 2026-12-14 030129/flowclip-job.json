@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "started_at": "2026-12-14T03:01:29.390200+05:00",
+  "stage": "complete",
+  "inputs": {
+    "prompts_path": "C:\\Users\\HP\\Desktop\\furqn\\FlowClip acceptance\\test-prompt.txt",
+    "prompts_sha256": "720a91f77dd8e9f54adfd7885cc013bc02fabc4316bc372c8900956928f460f3",
+    "images": {},
+    "profiles": [
+      {
+        "directory": "Profile 7",
+        "name": "Ekaf"
+      }
+    ],
+    "settings": {
+      "model": "Omni Flash 1.2",
+      "ratio": "16:9",
+      "resolution": "360p",
+      "duration": 3
+    }
+  },
+  "shots": [
+    {
+      "number": 1,
+      "prompt": "A red paper kite floats above a grassy hill at dawn. Fixed camera angle.",
+      "filename": "001.mp4",
+      "state": "done",
+      "reason": null,
+      "attempts": 1,
+      "directory": "Profile 7",
+      "project": "https://flow.google.com/project/2e4cd561-50ec-4b25-a81c-91ca12d325a4",
+      "videos_before": [],
+      "expected_cost": 3,
+      "balance_before": 31,
+      "video_id": "6dc42a38-8e0f-4478-9912-72a084a99461",
+      "confirmed_cost": 3,
+      "editor": "https://flow.google.com/project/2e4cd561-50ec-4b25-a81c-91ca12d325a4/edit/6dc42a38-8e0f-4478-9912-72a084a99461",
+      "clip_title": "Red paper kite floating",
+      "download_attempts": 1,
+      "verification": {
+        "bytes": 1327497,
+        "width": 640,
+        "height": 360,
+        "duration_seconds": 3.0,
+        "sha256": "9ccfada98b0a8d22e763d92f33e84a3394920672fb8e45519c87aee2b4c65e57"
+      }
+    }
+  ],
+  "active_profile": "Profile 7",
+  "active_project": "https://flow.google.com/project/2e4cd561-50ec-4b25-a81c-91ca12d325a4"
+}

@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "started_at": "2026-12-14T02:13:20.287945+05:00",
+  "stage": "complete",
+  "inputs": {
+    "prompts_path": "C:\\Users\\HP\\Desktop\\furqn\\FlowClip verification - 2026-12-14 021320\\test-prompt.txt",
+    "prompts_sha256": "368a99571c18cb2bd2011be8903541f51b529d00a06122b0c30a75ccd87f867f",
+    "images": {},
+    "profiles": [
+      {
+        "directory": "Profile 7",
+        "name": "Ekaf"
+      }
+    ],
+    "settings": {
+      "model": "Omni Flash 1.2",
+      "ratio": "16:9",
+      "resolution": "360p",
+      "duration": 3
+    }
+  },
+  "shots": [
+    {
+      "number": 1,
+      "prompt": "A yellow leaf drifts down onto calm water in an autumn forest. Fixed camera.",
+      "filename": "001.mp4",
+      "state": "done",
+      "reason": null,
+      "attempts": 1,
+      "directory": "Profile 7",
+      "project": "https://flow.google.com/project/d5358356-2db3-4a3e-ba3e-fa3138b3b50c",
+      "videos_before": [],
+      "expected_cost": 3,
+      "balance_before": 40,
+      "video_id": "58d6aad8-d9af-4fb6-aff6-f72b548cadd2",
+      "confirmed_cost": 3,
+      "editor": "https://flow.google.com/project/d5358356-2db3-4a3e-ba3e-fa3138b3b50c/edit/58d6aad8-d9af-4fb6-aff6-f72b548cadd2",
+      "download_attempts": 2,
+      "verification": {
+        "bytes": 1281225,
+        "width": 640,
+        "height": 360,
+        "duration_seconds": 3.0,
+        "sha256": "5c5864f77651478b64ea060c91768dd6adab8238e2286aa2dda4f3da77ecfa79"
+      }
+    }
+  ],
+  "active_profile": "Profile 7",
+  "active_project": "https://flow.google.com/project/d5358356-2db3-4a3e-ba3e-fa3138b3b50c"
+}

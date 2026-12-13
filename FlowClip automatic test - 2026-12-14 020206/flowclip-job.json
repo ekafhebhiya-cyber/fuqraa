@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "started_at": "2026-12-14T02:02:06.701960+05:00",
+  "stage": "attention",
+  "inputs": {
+    "prompts_path": "C:\\Users\\HP\\Desktop\\furqn\\FlowClip automatic test - 2026-12-14 020206\\test-prompt.txt",
+    "prompts_sha256": "756f4adae6f9cd0690295668df68e0c75db26c782cf99dfe002c0da4f8874018",
+    "images": {},
+    "profiles": [
+      {
+        "directory": "Profile 7",
+        "name": "Ekaf"
+      }
+    ],
+    "settings": {
+      "model": "Omni Flash 1.2",
+      "ratio": "16:9",
+      "resolution": "360p",
+      "duration": 3
+    }
+  },
+  "shots": [
+    {
+      "number": 1,
+      "prompt": "A red kite gently floats above a quiet grassy field in soft morning light. Fixed camera.",
+      "filename": "001.mp4",
+      "state": "unsent",
+      "reason": null
+    }
+  ],
+  "reason": "The verified Chrome downloads page did not expose the download prompt control."
+}

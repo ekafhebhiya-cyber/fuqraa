@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "started_at": "2026-12-14T03:21:27.187011+05:00",
+  "stage": "complete",
+  "inputs": {
+    "prompts_path": "C:\\Users\\HP\\Desktop\\furqn\\FlowClip batch acceptance\\batch.txt",
+    "prompts_sha256": "c9db3cd84716d9fee83292636348d09eafb7bf27f942c7772da3292516030e2e",
+    "images": {
+      "kite": {
+        "path": "C:\\Users\\HP\\Desktop\\furqn\\FlowClip batch acceptance\\Kite.png",
+        "sha256": "2563f7ff1b7ce8f8db3e1a78597743abc2e3e651587bcaf58167239c30bb1781"
+      }
+    },
+    "profiles": [
+      {
+        "directory": "Profile 7",
+        "name": "Ekaf"
+      }
+    ],
+    "settings": {
+      "model": "Omni Flash 1.2",
+      "ratio": "16:9",
+      "resolution": "360p",
+      "duration": 3
+    }
+  },
+  "shots": [
+    {
+      "number": 1,
+      "prompt": "A paper boat drifts on a still pond at dawn. Fixed camera.",
+      "filename": "001.mp4",
+      "state": "done",
+      "reason": null,
+      "attempts": 1,
+      "directory": "Profile 7",
+      "project": "https://flow.google.com/project/c84da8cd-91e2-492a-bb24-f71dad2ba9c8",
+      "videos_before": [],
+      "expected_cost": 3,
+      "balance_before": 28,
+      "video_id": "e8339859-e67d-451a-a577-01946f3da6c7",
+      "confirmed_cost": 3,
+      "editor": "https://flow.google.com/project/c84da8cd-91e2-492a-bb24-f71dad2ba9c8/edit/e8339859-e67d-451a-a577-01946f3da6c7",
+      "clip_title": "Paper boat drifts on pond",
+      "download_attempts": 1,
+      "verification": {
+        "bytes": 1271069,
+        "width": 640,
+        "height": 360,
+        "duration_seconds": 3.0,
+        "sha256": "f99431c181884e10d500df5bec7664f2acd4410caa8f9bc889d5ca15d5da4f2e"
+      }
+    },
+    {
+      "number": 2,
+      "prompt": "The red kite in @Kite drifts gently above the hill. Preserve its shape and colors.",
+      "filename": "002.mp4",
+      "state": "done",
+      "reason": null,
+      "attempts": 1,
+      "directory": "Profile 7",
+      "project": "https://flow.google.com/project/c84da8cd-91e2-492a-bb24-f71dad2ba9c8",
+      "videos_before": [
+        "42.1837202.4.476.26.966"
+      ],
+      "expected_cost": 3,
+      "balance_before": 25,
+      "video_id": "9707edec-99d0-4f4e-b4e8-ab798bc6edf3",
+      "confirmed_cost": 3,
+      "editor": "https://flow.google.com/project/c84da8cd-91e2-492a-bb24-f71dad2ba9c8/edit/9707edec-99d0-4f4e-b4e8-ab798bc6edf3",
+      "clip_title": "Red kite drifting above hill",
+      "reference_names": [
+        "kite"
+      ],
+      "download_attempts": 1,
+      "verification": {
+        "bytes": 1132429,
+        "width": 640,
+        "height": 360,
+        "duration_seconds": 3.0,
+        "sha256": "135a464b4119404618e43b8eeb1f1d571e8747e437e892d7d2e2af2040aa4034"
+      }
+    }
+  ],
+  "active_profile": "Profile 7",
+  "active_project": "https://flow.google.com/project/c84da8cd-91e2-492a-bb24-f71dad2ba9c8"
+}

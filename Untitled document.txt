@@ -1,0 +1,259 @@
+﻿FlowClip | Windows app build brief
+Build the free test version first. FlowClip takes a file of prompts, makes one Google Flow video per prompt in order and saves numbered MP4s. The owner chooses existing Chrome profiles, prompts, optional images, settings and a folder. Normal use is install, open and run. The owner never needs to type commands or edit code.
+Design and behavior. Follow the approved revision 2 design described here. Project Brief v5 governs how the app works wherever the prototype differs. This document includes both sets of instructions so you can work without the private preview. Use real data throughout. Leave out the browser review frame, scenario and screen selectors, fake accounts, sample jobs, mock folder picker, sign-in demo and simulated progress or errors.
+Version
+	Profiles and accounts
+	Free test
+	Generate and download real clips using only existing profiles the owner identifies as free. Omit app sign-in, plan controls and paid features. The owner signs into Google manually.
+	Final
+	Use only the owner's existing Ultra profiles. Confirm the live plan, balances, renewal rules and costs first. Five credits per Veo clip is an expectation. Decide app sign-in purpose, provider, privacy and whether it is optional with the owner before building it.
+	Three rules apply to every run
+* Verify the selected profile, window, project and target before acting. Use ordinary Windows and browser controls. Leave other windows, projects, sites, profiles, credentials, cookies, browser protections and user files alone.
+* Keep one generation outstanding. If a click might have reached Flow, find out what happened before sending another request. A missing download calls for recovery of the same video.
+* Record a confirmed generation's cost once, even if saving fails. Count Done only when the correct numbered MP4 is verified. A generated clip without a verified file needs review.
+1. Setup
+Use the violet play logo and FlowClip with Production assistant below it on the left. Center the Setup → Run → Summary tracker with icons and fine connecting lines. Highlight the current stage in violet. It shows progress and cannot jump ahead. Put Settings on the right. Reserve the account action beside it for the final version once agreed.
+Place New run and a short instruction above three cards. Align the readiness message and ▶ Start Run to the right of New run. Keep Start visible as lists grow. Below the cards, place the full-width calculator, save folder strip and status footer in that order.
+Left card · Chrome profiles
+* Discover local Chrome profiles. Show the real display name and use the Chrome directory as the stable identity across renames and duplicate names. Preserve displayed order for the run. Use local estimates in Setup. Open Flow only during a run.
+* Show the number found, Select all / Unselect all, then selected count and total estimated credits. Each clickable row has a checkbox, initials, name and right-aligned balance. Reveal long names on hover or inspection.
+* Use mint for usable balances. Dim low balances and label them Insufficient. Keep eligible rows selectable so settings can change. Show known refresh information for zero balances.
+* Above eight profiles, add Search profiles… and All / Selected / Unselected. Combine case-insensitive name search with the filter. Keep order, scroll position and hidden selections. Totals and bulk selection cover all eligible profiles, including hidden rows. Use Unselect all only when all eligible rows are checked.
+* Show matching count and a clock with refresh status. Distinguish an empty Chrome list from no search matches. Keep one profile compact and large lists scrollable.
+Middle card · Prompts & references
+Prompts file. Accept one local .txt, .md or .docx file, case-insensitively. Support drag and drop, click, Enter, Space, Choose file, Change file and Remove ×. Show a dashed empty area with the delimiter rule. Once loaded, show the filename, type, large count and validation message. Show Reading the file… during loading. Discard stale results if the selection changes.
+1. Read text in document order without running macros. Handle encoding and an initial UTF-8 BOM. Preserve internal paragraphs and line breaks. If reading is unreliable, show the filename, problem and correction.
+2. Split on each literal %%%. Tell the owner to end every prompt with exactly %%%, including the last one. A separate line is easiest to read. Inline separators also work.
+3. Count and number complete nonempty prompts in order. Flag empty sections so the owner can spot extra separators. Keep repeated prompts as separate shots. Reject a file with no usable prompts or any nonblank text after the last separator. A partial count cannot enable Start.
+A quiet village at sunrise.
+%%%
+@Ali walks across the bridge.
+Keep the camera at eye level.
+%%%
+This gives two shots. The second uses Ali.png and saves as 002.mp4. Send its two lines together. Omit the number and delimiter. Without a separator between scenes, both scenes form one prompt.
+Reference images. Below a divider, show a count, Add images, a scrollable tray and a dashed + tile. Allow multi-select and drop. Zero images is valid. Use cropped thumbnails labelled @Name, a larger uncropped preview with Close, and an × on hover or focus, always visible on touch. Remove only from the selection. Upload the original file.
+* Accept PNG, JPG and JPEG. The filename stem may contain Unicode letters, digits, underscores and hyphens. Reject spaces, unreadable files, unsupported formats and duplicate stems such as Ali.png and ALI.jpg. Keep other valid files.
+* Match the full token after @ using those same characters, ignoring case. @ALI matches Ali.png. @Alice requires its own image. Attach each distinct match once, even if repeated. With no tokens attach zero images. Choose the appropriate Flow mode automatically.
+* Recheck on every file or image change. Show each missing name, affected shot numbers and the number of affected prompts. At run time mark those shots Failed · Missing reference image before submission. The rest can run.
+Right card · Video settings
+Use Model dropdown → Aspect ratio segments with orientation icons → Resolution segments → Duration slider directly underneath → mint check and One clip per prompt. Keep the output count fixed at one.
+Model
+	Ratio
+	Resolution
+	Duration
+	Estimated free cost
+	Omni Flash 1.2
+	16:9 or 9:16
+	360p
+	3–10 whole seconds
+	1 credit per second
+	Omni Flash 1.2
+	16:9 or 9:16
+	720p
+	3–10 whole seconds
+	3 credits per second
+	Veo 3.1 Lite
+	16:9 or 9:16
+	720p fixed
+	8 seconds fixed
+	10 credits per clip
+	Default to Omni Flash 1.2 · 16:9 · 360p · 10 seconds. Show slider endpoints and the live value. Use violet for active choices. With Veo, keep both ratios available. Show resolution and duration in place, grey out both controls including the slider track and thumb, mark them Fixed and disable mouse and keyboard changes. Restore the last Omni resolution and duration when switching back.
+Credit calculator and save folder
+Use three blocks across the calculator. Show clips possible / total, a violet bar, percentage and remaining count on the left. Center Available credits, Cost per clip and Extra credits needed. On the right show a neutral file prompt, mint Enough credits or amber shortage with remaining prompts, approximate extra free profiles and You can start now. Label figures as estimates and update immediately when inputs, settings, selection or balances change.
+* Start with 50 credits per free cycle. Track each account's cycle from its first Flow generation. Display verified refresh times in Pakistan time. Otherwise show Refresh time unknown. Apply each verified refresh once. Update local estimates from confirmed charges and visible balances without double counting.
+* Available credits = sum of selected balances. Capacity = add up floor(balance / cost) for each selected profile. Two balances of 6 cover zero 8-credit clips.
+* Covered = smaller of capacity and prompt count. Remaining = total minus covered. Extra usable credits = remaining × cost. Additional full free profiles = ceil(remaining / floor(50 / cost)). Round the covered percentage to a whole number. With no file, show a neutral state and no progress. Show missing references separately.
+* Check the math. At Omni 360p for 8 seconds, three profiles with 50 each cover 6 each. For 112 prompts show 18 / 112, 16%, 94 remaining, 150 available, 8 per clip, 752 extra credits and about 16 more free profiles.
+Default Save folder to Windows Downloads. Show a folder icon, path with full-path reveal, a new-folder hint with 001.mp4, 002.mp4 and a native Browse picker. Below, show the readiness dot, Ready to start or the precise blocker, and Credits are calculated estimates.
+Enable Start Run when one valid nonempty prompt file has finished loading and at least one eligible profile is selected. A low or zero estimate and missing images are warnings. Start directly without another confirmation.
+2. Run one job
+Start and prepare Chrome
+1. Freeze the selected profiles and order, inputs, settings and folder. Accept one job even on double-click. Confirm files still match, the desktop is interactive, Chrome is available, a short internet check passes and the destination is writable with enough space. Show any failure before generation. Recheck space during the run.
+2. Create a fresh folder from the prompt filename and date/time. Add a suffix on collision. Reserve original prompt numbers with at least three digits. If shot 2 fails, shot 3 stays 003.mp4. Never overwrite or delete files. Keep Windows awake during work and release that request on exit.
+3. Launch installed Chrome with the selected existing directory. For example, chrome.exe --profile-directory="Profile 2" is a candidate when that directory is selected. Confirm the actual window and profile before sending input. Windows UI Automation and ordinary mouse or keyboard controls are candidate methods. Verify the resulting state after each change.
+4. For each profile in every job, before opening Flow, visit chrome://settings/downloads in that window. Turn Ask where to save each file before downloading on if needed. Read it back and leave it on. Pause before spending if locked or unverifiable. Close the temporary settings tab.
+5. Open flow.google.com in the same profile. Keep one working Flow tab. Confirm Flow responds and the owner is signed in with the intended account. Create a new project for this profile's part of the job. Record its visible link or another reliable way to reopen that exact project.
+6. Read Flow's live balance or verified eligibility and the selected clip's cost, even for previously used profiles. Compare equivalent units. With 7 verified credits and a cost of 8, carry the unsent shot to the next profile. Unknown account, eligibility or cost requires attention. Handle temporary service limits separately from credit exhaustion.
+Prepare and submit each shot
+1. Take the next eligible prompt in file order. Clear previous composer text and attachments and verify both are gone. Paste the whole prompt once, including @Name and internal line breaks.
+2. Attach only its matching files. Verify identity, count and upload-ready state. The owner observed a 15–20 second wait. Use Flow's ready signal to decide when to proceed.
+3. Set and read back model, ratio, resolution, duration and one output after attachments. Recheck mode and images. Correct mismatches up to three times, reading back each time. Pause if verification still fails.
+4. Immediately before every Generate, including retries, verify the project, composer, connection, Flow response, live cost and eligibility. Record the shot number, prompt, profile, project, settings, expected path, existing visible videos and intent to submit. Confirm the record saved before clicking Generate once.
+5. Keep that shot active until resolved. A lost connection or window just after the click means the request may have arrived. Check the recorded project before any further submission.
+Identify the exact video
+Prefer a stable video link or ID visible in Flow. Otherwise compare against the saved list from before Generate. Require one uniquely identifiable new video linked to the one active request. Exclude uploaded references. Card order, random titles and repeated prompt text are unreliable.
+Inspect that card's player for verified finished and loaded signals, such as playback availability and readable duration. A thumbnail alone proves too little. If the preview fails, reopen the same project and locate the same clip. Wait for pending results within a tested limit. If status or identity stays unclear, pause and show the shot number and what Flow displayed.
+Example. The connection drops after sending shot 18. If its video is identifiable when Flow returns, download it. If two videos could be shot 18, request review before naming either 018.mp4.
+Download and verify
+1. Before each download or retry, recheck connectivity, the exact loaded clip and Chrome's effective Automatic downloads permission for the actual Flow site in that profile. Use site information and Site settings or a verified equivalent. Record the original permission. If ordinary multiple downloads are blocked, allow that site only and verify the result. Handle a matching permission prompt only after checking its site. Pause on managed restrictions or file security warnings.
+2. Hover over the verified clip → ⋯ → Download → original resolution. Choose original 360p for a 360p generation. Verify the exact original 720p entry on the real site. Skip GIF and scaling options.
+3. Downloading your video means preparation. Wait for the job window's Save As dialog. Prove it belongs to this transfer, enter the full numbered path and press Save automatically. Refuse overwrites. Leave unrelated dialogs alone.
+4. Follow the matching Chrome transfer to completion. Verify its exact path and that the linked file is a usable MP4. Check resolution, ratio and duration when readable. Resolve any mismatch, partial file, unexpected location or uncertain identity before counting Done.
+5. If Save As is slow or missing, inspect preparation, blockers, open dialogs, existing or finished transfers and Ask where to save. Account for the first attempt before retrying. Recover the existing clip through its download.
+3. Live dashboard and interruptions
+Use a movable, always-on-top vertical window above Chrome, about 340–390 px wide. Keep controls reachable during automation. From top to bottom, show the following.
+* Small logo, FlowClip and a text status pill. Use mint for Working and amber for Paused or Attention needed. Show Waiting, Solving problem or Stopping when appropriate.
+* Large verified Done / total, percentage and violet bar. In a recessed activity panel show the actual step, padded shot number and reliable generation percentage or Waiting. Show the expected filename while downloading.
+* Compact Done / Remaining / Failed counters and Needs attention when applicable. Keep unresolved shots separate from safe remaining work.
+* Profile position out of selected total, avatar, name, Active badge, estimated balance, waiting and completed counts. Distinguish checked, used, exhausted and skipped profiles. A visit alone does not count as use.
+* Estimated credits used and remaining, elapsed time and ETA. Show Estimating… until measured work time and feasible remaining capacity support an estimate.
+* Equal-width Pause / Continue and red-text Stop controls. Show global Windows shortcuts F8 to pause and F10 emergency stop. F10 invokes Stop now even inside a dialog.
+Pause and Continue
+Pause stops new actions and releases the keyboard and mouse. Accepted work can finish in Flow or Chrome. Continue returns to the same job and shot. Verify original inputs and reopen the same profile and recorded project if the owner closed Chrome.
+State found on Continue
+	Next action
+	Generate was never sent
+	Recheck composer, images, settings and live credits. Continue that shot.
+	Generate was or may have been sent
+	Find the original request and wait for it or mark it unresolved.
+	Video appeared or download began
+	Verify the clip and transfer. Continue at the next safe download step.
+	File finished or owner saved it manually
+	Verify identity, path and file. Count Done once.
+	Profile, project or inputs changed
+	Restore or verify the original context. Stay paused if the link to the shot is unclear.
+	Skip prompt leaves an unsent or otherwise safe shot for later. An uncertain submission goes to Needs attention. Skip profile carries a shot to another profile only when resubmission is known to be safe.
+Stop and crash recovery
+Hold input while Stop this run? is open. Finish downloads is the recommended action. Finish only identifiable work already accepted by Flow within a bounded wait. Never submit a new prompt during shutdown. Stop now immediately prevents further Generate or Save actions. It cannot recall an accepted request. Preserve files and record unresolved work. Cancel returns to the prior state and rechecks it before acting.
+Persist a small local job record with the submission details above, result evidence, download outcome and credit changes. Keep only what recovery needs. Exclude private page contents and run screenshots from diagnostics. After an app or PC crash, retain files and records and show the affected project and shot for manual review on reopening. Never restart a crashed job automatically.
+Recovery rules
+Check whether the original action finished, is pending or clearly failed before retrying. Allow three total generation attempts per shot, only for confirmed ordinary failures with no video and no pending request. After the limit mark Failed. Allow one automatic download retry for a confirmed stopped transfer of the same clip. If saving remains unresolved, alert the owner and retain the clip for review.
+Problem
+	Response
+	Connection lost or generation stuck
+	Wait about one minute and recheck. Inspect the recorded project when reachable. Apply the retry rule only after confirming failure. Pause if uncertain.
+	Preview failed or Save As missing
+	Recover the same clip or transfer using section 2.
+	Wrong window, locked desktop, missing control, full disk or moved folder
+	Stop input, preserve the record and show the exact issue. Verify the target and path before continuing.
+	Policy rejection
+	Mark Failed immediately and preserve the original prompt in the failed report.
+	Unusual activity
+	Wait about 30 seconds, reload normally and check the original request. Continue only when permitted use returns and the outcome is known. Otherwise pause.
+	Sign-in, challenge, changed terms, enforcement, unknown popup or security warning
+	Pause for the owner. Automate only a known welcome or approved upload notice with matching wording and a verified safe action.
+	Alarms and dialogs
+Attention needed pauses input. Show an amber bell, shot, step, actual reason and next safe action. Offer Mute alarm, Continue, safe skips when applicable and Stop. Closing the alert cannot restart automation. Run complete and Credits exhausted also trigger a visible message and sound, with Mute alarm and See summary. A manual stop shows Stopped.
+Mute affects audio only. Keep alerts usable if audio fails. Testing a sound, changing preferences or closing Settings must never silence an active alert or change the job.
+4. Change profiles and finish
+When live credits are insufficient, settle the outstanding shot and record its outcome. Before leaving a profile, restore any site-specific Automatic downloads permission FlowClip changed only when the original profile and temporary value still match. Leave Ask where to save on. Close only job-owned tabs or windows. Repeat Chrome preparation and live checks for the next selected profile.
+When all shots are settled, selected profiles run out of usable credits or the owner stops, end with Run complete, Credits exhausted or Stopped, plus truthful counts. Apply the same cleanup on exit, release the Windows wake request and leave Summary visible. A complete run can include failed prompts.
+Summary
+Center the status icon, RUN SUMMARY, outcome heading and short explanation above two equal cards.
+Results shows Clips downloaded, the verified count over the original total, rounded percentage and progress bar. Below, show report rows with counts. Enable a report action only when it has entries.
+Final category
+	Meaning and destination
+	Done
+	Verified numbered MP4 in the job folder.
+	Failed
+	Missing image, policy rejection or confirmed failure after the allowed attempts. Write failed-prompts.txt.
+	Not made yet
+	Only prompts safe to run later, including unsent work after a stop or credit shortage. Write remaining-prompts.txt.
+	Needs attention
+	Uncertain submissions or generated clips without verified downloads. Keep a separate local review record and exclude these from both prompt files.
+	Each original shot belongs to exactly one category. The four counts must add up to the original total. Write both prompt reports locally in the job folder in original order. Preserve the text and internal line breaks, append %%% after every entry and keep reasons and original numbers in a separate record. Report opens the file or saves a local copy. Reimport assigns numbers in the new file's order.
+Run details shows estimated credits left across selected profiles, credits too small to use, extra credits needed, profiles used and untouched, requested video settings and elapsed time. Count profiles that actually generated a clip as used. Show visited-only profiles separately. Sum balances below the selected cost as unusable at these settings. Recalculate capacity per profile using updated balances. Extra credits = max(0, safe remaining count − remaining capacity) × cost.
+In the bottom strip, show the actual path and Open save folder to launch Explorer. New run returns to Setup even at zero capacity. Wait for the next Start Run.
+5. Approved visual details
+Use the same dark and light styles across all screens, dialogs and messages. Default to Dark. Use shared color values, clear text labels, visible keyboard focus, readable contrast and reduced motion. Support Windows scaling and preserve the three-card desktop layout at 1280×720 and 1366×768.
+Purpose
+	Dark mode
+	Light mode
+	App background
+	#111520
+	#F3F5F8
+	Main cards/panels
+	#191F2C
+	#FFFFFF
+	Elevated card/control
+	#212838
+	#F1F3F8
+	Subtle/recessed field
+	#141A26
+	#F7F8FB
+	Secondary surface
+	#242D3E
+	#EEF1F6
+	Main text
+	#F3F4FC
+	#18243A
+	Secondary strong text
+	#E1E7F5
+	#2A354A
+	Muted text
+	#B7C0D4
+	#52627B
+	Faint/tertiary text
+	#8E9AB1
+	#63728A
+	Control border
+	#383F53
+	#D7DCE7
+	Divider
+	#30394B
+	#E2E6ED
+	Violet accent
+	#B8A9FF
+	#5844C4
+	Primary button
+	#A998FA
+	#6250D0
+	Text on primary
+	#1B1630
+	#FFFFFF
+	Violet subtle background
+	#312948
+	#EEEBFF
+	Success
+	#83DFB3
+	#187553
+	Success background
+	#203C39
+	#E5F3EB
+	Warning/attention
+	#F7C680
+	#825019
+	Warning background
+	#362B24
+	#FFF2DA
+	Low/unusable credit text
+	#A1A9BB
+	#6C7688
+	Danger/stop
+	#F3A4AB
+	#AD3148
+	Hover
+	#273143
+	#F2F0FF
+	Layout and controls
+* Brand and icons. Use a violet rounded square with outlined player, play triangle and small spark. Set “Flow” in foreground and “Clip” in violet. Use rounded 1.75 px strokes at 16–20 px. Use a violet group, blue document, mint sliders and neutral folder for the respective sections.
+* Type. Bundle DM Sans regular and bold with its SIL Open Font License 1.1. Fall back to Segoe UI, then Arial. Use 15 px body, 23 px brand, 30 px main heading, 16–17 px card titles, 14 px bold labels and 12–15 px supporting text. Use tabular digits, 39 px major counters, 49 px Summary count and 25 px estimate values.
+* Desktop. Aim for 1450 px maximum content width, 78 px header, 25 px workspace padding, 16 px gaps and 17–20 px card padding. Use column weights of 1.03, 1.20 and 0.94 with minimums near 255 / 300 / 235 px. Use 13 px card corners, 9 px buttons, 7–8 px grouped controls and 38 px module icons. Start is at least 132 × 46 px. Use 42 px main and 35 px compact actions.
+* Bounded lists. Profile list about 234–250 px high, 49 px rows, 18 px checkboxes and 32 px initial avatars. Image tray up to 158 px high with 74 × 60 px thumbnails and 9 px gaps. Larger previews fit within about 250 px height. Truncate long labels with full-text access and wrap long Summary values.
+* Responsive layout. At 1380 px and up, use 20 px padding and 18 px gaps. At 1180 px and below, tighten spacing and hide redundant readiness text beside Start. From 691–1000 px place profiles and prompts side by side, settings across both below with model and ratio left and resolution and duration right. Put the calculator note below. At 690 px and below, stack cards, wrap actions and hide the tracker if needed. Preserve an accessible Settings action.
+* Depth and movement. Use a faint upper-right violet glow, gentle card and header gradients, fine borders, soft shadows and highlights. Give the violet primary button a 1 px hover lift, brief 550 ms sheen and pressed return. Use 100–180 ms transitions and 300 ms progress easing. Keep disabled controls muted and still. Avoid continuous effects.
+* Windows and dialogs. Use 15 px dashboard corners, a 28 px logo and 34 px activity icon. Center dialogs over a dim, subtly blurred backdrop, about 460 px wide with 16 px corners, 23 px padding, 44 px icon and 23 px title. Allow internal scroll and wrapping actions. Restore focus on close. Summary is up to 1040 px wide with a 64 px status icon, 16 px gap and 20 px card padding.
+Settings and user guide
+Open Settings from the gear. Offer Light / Dark mini previews with a violet selection border, Alarm sound, Test sound, User guide and Done. Apply theme changes immediately. Remember theme and tone locally. Keep running video settings fixed.
+Use short built-in tones with a soft volume envelope. Repeat active alerts about every 1.4 seconds. Test sound plays once.
+Tone
+	Notes in Hz, with start time and duration in seconds
+	Classic chime · default
+	Sine 880 at 0 for 0.18, 660 at 0.23 for 0.24
+	Soft pulse
+	Sine 440 at 0 for 0.35, 587 at 0.40 for 0.30
+	Urgent alert
+	Triangle 960 at 0 for 0.13, 780 at 0.17 for 0.13, 960 at 0.34 for 0.18
+	In the guide, cover profile choice, a complete prompt example, named images, video settings, estimates and folder, then controls and reports. Explain how to review interrupted shots before rerunning. Include Back to settings and Done. If final app sign-in is approved, use an icon, Sign in or authenticated name with ellipsis, and a chevron beside Settings. Keep Google sign-in manual.
+6. Verification and handoff
+Use plain English with the owner. Make routine reversible technical choices independently. Ask before changing product decisions, adding work for the owner or using a paid account. Explain the effect with a small example. The owner can identify an account or clip and demonstrate the UI. The Windows coding tool handles PC work.
+Verify these on the real Windows setup. Browser steps above describe intended behavior. Measure what actually proves the correct window, clip, charge and save. For each risky step, report the evidence, how it can fail and the recovery action. Distinguish observed behavior, successful automation and proposed or unverified methods.
+* Check both themes, keyboard, scaling, the two desktop sizes, long names and paths, 0 / 1 / 6 / 126 profiles, duplicate names, filtering and global selection.
+* Check all three prompt formats, multiline and repeated text, missing final delimiter, file changes while reading, missing or duplicate images, repeated tokens, multiple images and clearing previous inputs.
+* Check all 17 free cost combinations, both ratios, fixed Veo controls, restored Omni settings, per-profile rounding, zero capacity, refresh evidence and the 112-prompt example.
+* On confirmed free profiles, verify Chrome launch and identity, both download settings, live balances and costs, profile switching, attachment readiness, settings correction and one outstanding request.
+* Verify result identity after reload or reordering, original 360p and 720p menu choices, player readiness, practical wait limits, Save As ownership, transfer tracking, file validation and prevention of duplicates or overwrites.
+* Exercise connection loss, retry limits, a missing dialog, pause with Chrome closed, manual save, safe skips, both stop options, F8 and F10 including dialogs, alarms, crash review, report totals and cleanup.
+Deliver a ready-to-use Windows executable or installer, readable original source, an MIT license for our code, compatible open-source dependency notices, a short user guide, a maintenance guide and an evidence report from a real 3 GB Windows target. Report memory use and responsiveness with Chrome and FlowClip running together. Identify where to update Flow controls, Chrome behavior, costs, model options and error handling. Keep preferences and records local. Publish source only with owner approval.
+To pick up a draggable item, press the space bar. While dragging, use the arrow keys to move the item. Press space again to drop the item in its new position, or press escape to cancel.
+6.3 Astra High

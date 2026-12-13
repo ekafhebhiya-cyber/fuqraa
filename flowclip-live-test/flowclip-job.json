@@ -1,0 +1,31 @@
+{
+  "shot": 1,
+  "status": "done",
+  "profile": "Ekaf",
+  "directory": "Profile 7",
+  "project": "https://flow.google.com/project/d12f98f7-d1f9-4482-a04e-1e4686558152",
+  "prompt": "A small paper boat floats across a quiet pond at sunrise. Locked-off camera, gentle ripples, natural light.",
+  "model": "Omni 1.2 Flash",
+  "ratio": "16:9",
+  "resolution": "360p",
+  "duration": 10,
+  "outputs": 1,
+  "expected_cost": 10,
+  "balance_before": 50,
+  "existing_videos": [],
+  "output": "C:\\Users\\HP\\Desktop\\furqn\\flowclip-live-test\\001.mp4",
+  "video_id": "89484df5-49e7-4ae1-ba42-e399a3d31fc0",
+  "cost_recorded": 10,
+  "cost_evidence": "Flow quoted 10 credits before the verified single generation",
+  "automatic_downloads": "Ask (default), no exceptions",
+  "chrome_transfer": "001.mp4, Done",
+  "verification": {
+    "bytes": 2126204,
+    "sha256": "ca222ed7fa141f1b3a62d9a2be30b4f36b540d128baecba0088f57516a478f6c",
+    "width": 640,
+    "height": 360,
+    "duration_seconds": 10.0269999,
+    "metadata_source": "Windows Shell",
+    "mp4_file_boxes_checked": true
+  }
+}
